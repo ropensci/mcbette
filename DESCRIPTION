@@ -57,7 +57,8 @@ Suggests:
     spelling,
     stringr,
     testthat (>= 2.1.0),
-    tracerer
+    tracerer,
+    withr
 Language: en-US
 Encoding: UTF-8
 SystemRequirements: BEAST2 (https://www.beast2.org/)

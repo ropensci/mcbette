@@ -158,3 +158,16 @@ test_that("more particles, less sd", {
     marg_lik_high_sd$marg_log_lik_sd
   )
 })
+
+test_that("BEAST2 not installed", {
+  expect_error(
+    est_marg_lik(
+      fasta_filename = system.file("extdata", "simple.fas", package = "mcbette"),
+      inference_model = beautier::create_test_ns_inference_model(),
+      beast2_options = beastier::create_mcbette_beast2_options(
+        beast2_bin_path = file.path(tempfile(), "beast", "bin", "beast")
+      )
+    ),
+    "BEAST2 not installed"
+  )
+})
